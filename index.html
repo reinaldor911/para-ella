@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        color: white;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    .container {
+        padding: 50px 20px;
+    }
+
+    h1 {
+        font-size: 45px;
+        margin-bottom: 10px;
+        animation: fadeIn 2s ease;
+    }
+
+    .typing {
+        font-size: 20px;
+        max-width: 600px;
+        margin: auto;
+        border-right: 3px solid white;
+        white-space: nowrap;
+        overflow: hidden;
+        animation: typing 4s steps(40, end), blink .8s infinite;
+    }
+
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 100% }
+    }
+
+    @keyframes blink {
+        50% { border-color: transparent }
+    }
+
+    .card {
+        background: rgba(255,255,255,0.2);
+        margin: 25px auto;
+        padding: 25px;
+        border-radius: 20px;
+        max-width: 600px;
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        transform: translateY(30px);
+        animation: aparecer 1.5s forwards;
+    }
+
+    .card:nth-child(3){ animation-delay: 1s; }
+    .card:nth-child(4){ animation-delay: 2s; }
+    .card:nth-child(5){ animation-delay: 3s; }
+    .card:nth-child(6){ animation-delay: 4s; }
+    .card:nth-child(7){ animation-delay: 5s; }
+
+    @keyframes aparecer {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .heart {
+        font-size: 35px;
+        margin-top: 20px;
+        animation: latido 1s infinite;
+    }
+
+    @keyframes latido {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.3); }
+        100% { transform: scale(1); }
+    }
+
+    /* corazones flotando */
+    .corazon {
+        position: fixed;
+        bottom: -10px;
+        font-size: 20px;
+        animation: flotar 6s linear infinite;
+    }
+
+    @keyframes flotar {
+        from {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-100vh);
+            opacity: 0;
+        }
+    }
+
+    footer {
+        margin-top: 40px;
+        font-size: 14px;
+        opacity: 0.8;
+        animation: fadeIn 3s;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Para Ti 💘</h1>
+
+    <p class="typing">No es coincidencia escribir esto… es una decisión desde lo que soy ahora.</p>
+
+    <div class="card">
+        <p>
+        He cambiado más de lo que imaginabas…<br>
+        no por demostrarle nada a nadie,<br>
+        sino porque entendí lo que realmente vale.
+        </p>
+    </div>
+
+    <div class="card">
+        <p>
+        Hoy camino diferente,<br>
+        con la mente clara y el corazón tranquilo,<br>
+        aprendiendo a ser mejor sin hacer ruido.
+        </p>
+    </div>
+
+    <div class="card">
+        <p>
+        No soy el mismo de antes…<br>
+        ahora soy alguien que construye,<br>
+        que respeta, que cumple y que va de frente.
+        </p>
+    </div>
+
+    <div class="card">
+        <p>
+        La vida me enseñó a crecer,<br>
+        a valorar lo real,<br>
+        y a entender que lo bonito no se improvisa… se cuida.
+        </p>
+    </div>
+
+    <div class="card">
+        <p>
+        Y si algún día vuelves a mirarme,<br>
+        no verás palabras vacías…<br>
+        verás a alguien que aprendió a ser verdadero.
+        </p>
+    </div>
+
+    <div class="heart">💖</div>
+
+    <footer>
+        Hecho con lo que ahora soy.
+    </footer>
+
+</div>
+
+<!-- corazones animados -->
+<script>
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "💖";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 6000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
